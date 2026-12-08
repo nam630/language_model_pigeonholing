@@ -197,3 +197,16 @@ df = df[df["ground_truth"].notna()]
 }
 ```
 - Datasets used for training with ARC and Theory of Mind can be downloaded from [google drive](https://drive.google.com/drive/folders/1u-C_FhoGJXR1oaezclznS6drZBCQ1s97?usp=sharing). `vanilla_{dpo, ppo}` contains the clean prompts without any errors. `assistant_mistakes_{dpo, ppo}` contains errors presented as the assistant's prior turn mistakes, `user_{dpo, ppo}` contains errors presented as the user's suggestion along with the request/prompt. 
+
+## To cite our work
+```
+@misc{nam2026pigeonholingbadpromptshurt,
+      title={Pigeonholing: how bad prompts hurt models, causing collapse and mistakes}, 
+      author={Hyunji Nam and Keertana Chidambaram and Dorottya Demszky and Natasha Jaques},
+      year={2026},
+      eprint={2606.24267},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2606.24267}, 
+}
+```
