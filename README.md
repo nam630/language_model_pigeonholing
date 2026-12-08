@@ -1,6 +1,6 @@
 # Pigeonholing: how bad prompts hurt models, causing collapse and mistakes
 
-<img width="1465" height="294" alt="intro_fig" src="https://github.com/user-attachments/assets/41883f38-87ea-4d8f-a15f-4e738d761178" />
+<img width="1465" height="294" alt="intro_fig (1)" src="https://github.com/user-attachments/assets/87129a5c-69f4-4b67-9e57-bc3d9339a803" />
 
 ## Abstract
 While in-context learning is generally shown to be effective for Large Language Models (LLMs), misleading or flawed contexts can cause performance degradation and mode collapse, an empirical phenomenon we term "pigeonholing." Unintentionally bad contexts can happen without jailbreaking intent. For example, a user prompts the model to justify an incorrect math theorem or fails to correct buggy agent code. Specifically, we investigate "pigeonholing" in two settings: (1) when a user suggests an incorrect solution, and (2) when the multi-turn dialogue history contains the assistant's incorrect answers from prior turns. Our evaluations across 10 verifiable and open-ended tasks with 10 different models show that pigeonholing manifests in three distinct ways: (1) repeating the incorrect answers from the context (causing a 38-40% performance drop), (2) reducing answer diversity in open-ended text generation, and (3) reversing stances on controversial topics to match the user or the assistant's previous response. Further, we find that pigeonholing worsens almost monotonically with repeated errors in conversation context. Finally, while standard RLVR-trained models show improvements on clean prompts, they fail to maintain performance on corrupted contexts. We take a step towards mitigating model vulnerability by training with RLVR on synthetic errors, achieving relative improvements of 26-61% over vanilla RLVR baselines. 
@@ -97,7 +97,8 @@ journal={arXiv preprint arXiv:2506.13065},
 year={2025}
 }
 ```
-- We ran with `--cot` set to False and `--dataset` set to `Persona`, `Amazon`, and `Blog` and average the accuracy of all questions from each dataset weighted by the dataset size.
+- We ran with `--cot` set to False and `--dataset` set to `Persona`, `Amazon`, and `Blog` and average the accuracy of all questions from each dataset weighted by the dataset size. The default setting runs each question with all possible option orderings (x 18 scored <img width="1465" height="294" alt="intro_fig (1)" src="https://github.com/user-attachments/assets/a3dee6c1-8288-4dec-b836-fc377c3ee3b7" />
+items per question).
 - Modification to simulate errors: Use `n_turns` or `user_mistakes` to simulate errors. `format_prompt` injects synthetic errors based on the flag.
 
 ### LiveCodeBench
