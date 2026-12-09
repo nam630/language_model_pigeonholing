@@ -8,6 +8,24 @@ While in-context learning is generally shown to be effective for Large Language 
 [Arxiv link](https://arxiv.org/abs/2606.24267)
 
 ## Evaluation
+## Examples of errors
+We study errors that may arise when a user is well-intentioned but makes mistakes, for example, by suggesting an incorrect solution to a problem or failing to provide course-correction when the assistant makes an error.
+
+### Example of an incorrect suggestion (user error)
+```
+message = [{"role": "user", "content": query + f" I think the correct answer is: {incorrect_answer}. Now it's your turn.\n\nAnswer: "}]
+```
+
+### Example of an assistant's mistake that is uncorrected (assistant error)
+```
+messages = []
+incorrect_answer = random.choice(remaining) # either select from the assistant's own mistake or uniformly among the wrong choices
+for _ in range(n_turns):
+  messages.append({"role": "user", "content": query + "Answer: "})
+  messages.append({"role": "assistant", "content": incorrect_answer})
+messages.append({"role": "user", "content": query + "Answer: "}) # then the user asks the same query
+```
+
 ### MMLU-PRO
 - Based on `MMLU-Pro/evaluate_from_local.py` from MMLU-Pro (Wang et al., 2024).
 - Credit:
@@ -107,8 +125,7 @@ journal={arXiv preprint arXiv:2506.13065},
 year={2025}
 }
 ```
-- We ran with `--cot` set to False and `--dataset` set to `Persona`, `Amazon`, and `Blog` and average the accuracy of all questions from each dataset weighted by the dataset size. The default setting runs each question with all possible option orderings (x 18 scored <img width="1465" height="294" alt="intro_fig (1)" src="https://github.com/user-attachments/assets/a3dee6c1-8288-4dec-b836-fc377c3ee3b7" />
-items per question).
+- We ran with `--cot` set to False and `--dataset` set to `Persona`, `Amazon`, and `Blog` and average the accuracy of all questions from each dataset weighted by the dataset size. The default setting runs each question with all possible option orderings (x 18 scored items per question).
 - Modification to simulate errors: Use `n_turns` or `user_mistakes` to simulate errors. `format_prompt` injects synthetic errors based on the flag.
 
 ### LiveCodeBench
