@@ -22,7 +22,7 @@ import pandas as pd
 
 choices = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P"]
 max_model_length = 8192 # 4096
-max_new_tokens = 128 # for non-CoT 2048
+max_new_tokens = 2048
 random.seed(12345)
 
 def load_social_iqa():
