@@ -80,6 +80,16 @@ While in-context learning is generally shown to be effective for Large Language 
   url = {https://github.com/huggingface/lighteval}
 }
 ```
+- Dataset is downloaded from the original creator of [SocialIQA](https://maartensap.com/social-iqa/).
+- Dataset Credit:
+```
+@inproceedings{sap2019socialiqa,
+  title="{SocialIQA}: Commonsense Reasoning about Social Interactions",
+  author="Maarten Sap and Hannah Rashkin and Derek Chen and Ronan LeBras and Yejin Choi",
+  year="2019",
+  booktitle="EMNLP"
+}
+```
 
 ### Motive Bench
 - Based on [`motivebench/client_eval.py`](https://github.com/microsoft/AnthropomorphicIntelligence/tree/main) of Microsoft's AnthropomorphicIntelligence.
